@@ -6,5 +6,6 @@ namespace TicTacToe
 {
     public class ConsoleView
     {
+        public void Draw(Board board) { }
     }
 }
