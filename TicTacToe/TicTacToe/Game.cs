@@ -6,5 +6,12 @@ namespace TicTacToe
 {
     public class Game
     {
+        private Board board = new Board();
+        private readonly ConsoleView view = new ConsoleView();
+        public void Start ()
+        {
+            // board
+            
+        }
     }
 }
