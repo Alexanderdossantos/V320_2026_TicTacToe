@@ -6,6 +6,10 @@ using System;
 
 using System;
 
+using System;
+
+using System;
+
 namespace TicTacToe
 {
     public class ConsoleView
@@ -13,11 +17,11 @@ namespace TicTacToe
         public void DrawBoard(Board board)
         {
             Console.WriteLine("┌───┬───┬───┐");
-            Console.WriteLine($"│ {board.Fields[0]} │ {board.Fields[1]} │ {board.Fields[2]} │");
+            Console.WriteLine($"│ {board.GetCell(1)} │ {board.GetCell(2)} │ {board.GetCell(3)} │");
             Console.WriteLine("├───┼───┼───┤");
-            Console.WriteLine($"│ {board.Fields[3]} │ {board.Fields[4]} │ {board.Fields[5]} │");
+            Console.WriteLine($"│ {board.GetCell(4)} │ {board.GetCell(5)} │ {board.GetCell(6)} │");
             Console.WriteLine("├───┼───┼───┤");
-            Console.WriteLine($"│ {board.Fields[6]} │ {board.Fields[7]} │ {board.Fields[8]} │");
+            Console.WriteLine($"│ {board.GetCell(7)} │ {board.GetCell(8)} │ {board.GetCell(9)} │");
             Console.WriteLine("└───┴───┴───┘");
         }
     }
