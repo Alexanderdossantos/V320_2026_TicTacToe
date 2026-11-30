@@ -6,18 +6,7 @@ using System.Text;
 
 namespace TicTacToe
 {
-    public class Board
-    {
-        private readonly Mark[,] board = new Mark[3, 3];
-
-        public Mark GetMark(int row, int col)
-        {
-            return board[row, col];
-        }
-
-        public void SetMark(int row, int col, Mark mark)
-        {
-            board[row, col] = mark;
-        }
+    public class Board{
+            public char[] Fields = { '1', '2', '3', '4', '5', '6', '7', '8', '9' };
     }
 }
