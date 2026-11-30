@@ -3,8 +3,10 @@
     internal class Program
     {
         static void Main(string[] args)
-        {
-            Console.WriteLine("DIHhhh!");
+        { Board board = new Board();
+            var mark1 = new Board();
+            var mark5 = board.GetCell(5);
+            Console.WriteLine(mark5);
         }
     }
 }
