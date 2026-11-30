@@ -21,5 +21,11 @@
             var centerCell = board.GetCell(5);
             Assert.AreEqual(Mark.Empty, centerCell);
         }
+
+        // Folgende Tests implementieren: 
+        // TryPlaceMark_OccupiedCell_KeepsX
+        // TryPlaceMark_FristAndLastCells_Store0 (1, 9)
+        // TryPlaceMark_OutOfRange_LeavesBoardEmpty (0, 10)
+        // TryPlaceMark_EmptyMark_RejectsMove 
     }
 }
