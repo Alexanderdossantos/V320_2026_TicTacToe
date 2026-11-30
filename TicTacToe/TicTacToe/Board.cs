@@ -8,14 +8,16 @@ namespace TicTacToe
 {
     public class Board
     {
-        private readonly Mark[] cells = new Mark[9];
-        
-            public Mark GetCell(int cell) {
-                if (cell < 1 || cell > 9)
-            {
-                throw new ArgumentOutOfRangeException(nameof(cell));
-            }
-            return cells[cell - 1];
+        private readonly Mark[,] board = new Mark[3, 3];
+
+        public Mark GetMark(int row, int col)
+        {
+            return board[row, col];
+        }
+
+        public void SetMark(int row, int col, Mark mark)
+        {
+            board[row, col] = mark;
         }
     }
 }
