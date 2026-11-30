@@ -6,7 +6,22 @@ using System.Text;
 
 namespace TicTacToe
 {
-    public class Board{
-            public char[] Fields = { '1', '2', '3', '4', '5', '6', '7', '8', '9' };
-    }
+
+    public Mark GetCell(int cell)
+        {
+            if (cell < 1 || cell > 9)
+            {
+                throw new ArgumentOutOfRangeException(nameof(cell));
+
+            }
+        return cells[cell - 1];
+        }
+
+    public bool TryPlacemark(int cell, Mark mark)
+        {
+            // 1. Prüfung, ob cell zwischen 1 und 9 - wenn nein: return false 
+            // 2. Prüfung, ob Mark X oder O - wenn nein, return false
+            // 3. Prüfung, ob cell Empty - wenn nein, return false 
+            // Andernfalls gewünscht Mark setzen und return true. 
+        }
 }
