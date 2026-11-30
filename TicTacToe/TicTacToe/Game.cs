@@ -7,15 +7,11 @@ namespace TicTacToe
     public class Game
     {
         private Board board = new Board();
-        private ConsoleView view = new ConsoleView();
-
-        public void Start()
+        private readonly ConsoleView view = new ConsoleView();
+        public void Start ()
         {
-            board.SetMark(0, 0, Mark.X);
-            board.SetMark(0, 1, Mark.O);
-            board.SetMark(1, 1, Mark.X);
-
-            view.Draw(board);
+            // board
+            view.DrawBoard();
         }
     }
 }
