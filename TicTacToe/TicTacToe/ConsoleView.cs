@@ -1,14 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-using System;
-
-using System;
-
-using System;
-
-using System;
+﻿
 
 namespace TicTacToe
 {
@@ -23,6 +13,18 @@ namespace TicTacToe
             Console.WriteLine("├───┼───┼───┤");
             Console.WriteLine($"│ {board.GetCell(7)} │ {board.GetCell(8)} │ {board.GetCell(9)} │");
             Console.WriteLine("└───┴───┴───┘");
+        }
+
+        private string GetCellText(Board board, int cell)
+        {
+            Mark cellValue = board.GetCell(cell);
+            if (cellValue == Mark.Empty)
+            {
+                return cell.ToString();
+            }
+
+            return cellValue.ToString();
+
         }
     }
 }
