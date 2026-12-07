@@ -1,18 +1,43 @@
-﻿
-
-namespace TicTacToe
+﻿namespace TicTacToe
 {
     public class ConsoleView
     {
-        public void DrawBoard(Board board)
+        public void Draw(Board board)
         {
             Console.WriteLine("┌───┬───┬───┐");
-            Console.WriteLine($"│ {board.GetCell(1)} │ {board.GetCell(2)} │ {board.GetCell(3)} │");
+            DrawRow(board, 1);
             Console.WriteLine("├───┼───┼───┤");
-            Console.WriteLine($"│ {board.GetCell(4)} │ {board.GetCell(5)} │ {board.GetCell(6)} │");
+            DrawRow(board, 4);
             Console.WriteLine("├───┼───┼───┤");
-            Console.WriteLine($"│ {board.GetCell(7)} │ {board.GetCell(8)} │ {board.GetCell(9)} │");
+            DrawRow(board, 7);
             Console.WriteLine("└───┴───┴───┘");
+        }
+
+        public int? ReadCellNumber(Mark mark)
+        {
+            Console.Write($"Spieler {mark}, wähle ein Feld (1-9): ");
+            string? input = Console.ReadLine();
+
+            if (int.TryParse(input, out int cell))
+            {
+                return cell;
+            }
+
+            return null;
+        }
+
+        public void ShowMessage(string text)
+        {
+            Console.WriteLine(text);
+        }
+
+        private void DrawRow(Board board, int start)
+        {
+            string leftCell = GetCellText(board, start);
+            string middleCell = GetCellText(board, start + 1);
+            string rightCell = GetCellText(board, start + 2);
+
+            Console.WriteLine($"│ {leftCell} │ {middleCell} │ {rightCell} │");
         }
 
         private string GetCellText(Board board, int cell)
@@ -21,22 +46,9 @@ namespace TicTacToe
             if (cellValue == Mark.Empty)
             {
                 return cell.ToString();
-            }x
+            }
 
             return cellValue.ToString();
-
-
-
         }
-
-        private void drawRow(Board board, int start) {
-            string leftCell = GetCellText(board, start);
-            string middleCell = GetCellText(board, start + 1);
-            string rightCell = GetCellText(board, start + 2);
-
-            Console.WriteLine($" | {leftCell} | {middleCell} | {rightCell} |");
-
-        }
-
     }
 }

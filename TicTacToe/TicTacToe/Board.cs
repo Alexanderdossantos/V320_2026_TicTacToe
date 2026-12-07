@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data.SqlTypes;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
-
-namespace TicTacToe
+﻿namespace TicTacToe
 {
     public class Board
     {
@@ -14,6 +8,8 @@ namespace TicTacToe
             Mark.Empty, Mark.Empty, Mark.Empty,
             Mark.Empty, Mark.Empty, Mark.Empty
         };
+
+        public int? LastCell { get; private set; } = 0;
 
         public Mark GetCell(int cell)
         {
@@ -25,7 +21,7 @@ namespace TicTacToe
             return cells[cell - 1];
         }
 
-        public bool SetCell(int cell, Mark mark)
+        public bool TryPlaceMark(int cell, Mark mark)
         {
             // 1. Prüfung
             if (cell < 1 || cell > 9)
@@ -40,6 +36,7 @@ namespace TicTacToe
                 return false;
 
             cells[cell - 1] = mark;
+            LastCell = cell;
             return true;
         }
     }
