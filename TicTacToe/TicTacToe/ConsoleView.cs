@@ -21,10 +21,22 @@ namespace TicTacToe
             if (cellValue == Mark.Empty)
             {
                 return cell.ToString();
-            }
+            }x
 
             return cellValue.ToString();
 
+
+
         }
+
+        private void drawRow(Board board, int start) {
+            string leftCell = GetCellText(board, start);
+            string middleCell = GetCellText(board, start + 1);
+            string rightCell = GetCellText(board, start + 2);
+
+            Console.WriteLine($" | {leftCell} | {middleCell} | {rightCell} |");
+
+        }
+
     }
 }
